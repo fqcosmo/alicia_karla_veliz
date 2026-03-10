@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alicia Karla Veliz | Contabilidad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1410;
+      --cream: #f5f0e8;
+      --gold: #b8922a;
+      --gold-light: #d4aa4e;
+      --amber: #e8d5a0;
+      --lake: #2d5a6b;
+      --lake-light: #4a8fa8;
+      --mist: #e8eff2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── GRAIN OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--lake);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem 5rem 6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      background: var(--lake);
+      clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%);
+      z-index: 2;
+    }
+
+    .hero-right {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 5rem 6rem 5rem 4rem;
+      position: relative;
+    }
+
+    /* Decorative titicaca waves */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 180px;
+      background: linear-gradient(to top, rgba(45,90,107,0.12), transparent);
+    }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1.05;
+      color: #fff;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 2rem 0;
+      opacity: 0;
+      animation: expand 0.8s ease 0.7s forwards;
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      max-width: 300px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.9s forwards;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(184,146,42,0.15);
+      border: 1px solid var(--gold);
+      border-radius: 100px;
+      padding: 0.5rem 1.2rem;
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 1.1s forwards;
+    }
+
+    .hero-badge::before { content: '✦'; font-size: 0.6rem; }
+
+    /* Right side: large decorative number + info cards */
+    .hero-deco-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(10rem, 18vw, 16rem);
+      font-weight: 300;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(45,90,107,0.18);
+      line-height: 1;
+      position: absolute;
+      right: 3rem;
+      top: 50%;
+      transform: translateY(-55%);
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 0.5s forwards;
+    }
+
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.8s forwards;
+    }
+
+    .info-card {
+      background: #fff;
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem 1.8rem;
+      min-width: 260px;
+      box-shadow: 0 4px 24px rgba(45,90,107,0.08);
+    }
+
+    .info-card .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--lake-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .info-card .value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section {
+      padding: 7rem 6vw;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    /* ─── ABOUT ─── */
+    .about {
+      background: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-portrait {
+      position: relative;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--mist);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait-frame::after {
+      content: 'A K';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      font-weight: 300;
+      color: rgba(45,90,107,0.25);
+      letter-spacing: 0.2em;
+    }
+
+    .portrait-accent {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 60%;
+      height: 60%;
+      border: 2px solid var(--gold);
+      z-index: -1;
+    }
+
+    .portrait-tag {
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      background: var(--lake);
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      padding: 0.8rem 1.2rem;
+      letter-spacing: 0.05em;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: #555;
+      margin-top: 2rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .stat {
+      padding: 1.5rem;
+      background: var(--cream);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--lake);
+      line-height: 1;
+    }
+
+    .stat-desc {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-section {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .skills-section .section-title { color: var(--cream); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 4rem;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .skill-item {
+      padding: 2.5rem;
+      background: var(--ink);
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .skill-item:hover { background: #241f19; }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .skill-bar-wrap {
+      margin-top: 1.2rem;
+      height: 2px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .skill-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform-origin: left;
+      animation: growBar 1.2s ease forwards;
+    }
+
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* ─── TITICACA SECTION ─── */
+    .titicaca {
+      background: linear-gradient(135deg, var(--lake) 0%, #1a3d4d 100%);
+      color: #fff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 6vw;
+    }
+
+    .titicaca::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 120%, rgba(74,143,168,0.4) 0%, transparent 60%);
+    }
+
+    /* Animated wave lines */
+    .wave-lines {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      overflow: hidden;
+    }
+
+    .wave-lines svg { width: 100%; height: 100%; }
+
+    .titicaca .section-label { color: var(--gold-light); }
+    .titicaca .section-title { color: #fff; max-width: 600px; margin: 0 auto; }
+
+    .titicaca-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-style: italic;
+      color: rgba(255,255,255,0.7);
+      max-width: 650px;
+      margin: 2.5rem auto 0;
+      line-height: 1.6;
+    }
+
+    .titicaca-badge {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 0.8rem 2rem;
+      border: 1px solid rgba(184,146,42,0.5);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--lake);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(26,20,16,0.2);
+      padding: 0.7rem 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.3s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-send {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--lake);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      align-self: flex-start;
+    }
+
+    .btn-send:hover { background: var(--lake-light); transform: translateY(-2px); }
+    .btn-send::after { content: '→'; }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .contact-item .ci-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-item .ci-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 2.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes expand {
+      from { width: 0; opacity: 0; }
+      to   { width: 60px; opacity: 1; }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 5rem 2rem 4rem; }
+      .hero-left::after { display: none; }
+      .hero-right { padding: 2rem 2rem 4rem; align-items: center; }
+      .hero-deco-number { display: none; }
+      .about, .contact { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: 4rem 5vw; }
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Portafolio Profesional · 2025</div>
+    <h1 class="hero-name">
+      Alicia<br>Karla
+      <em>Veliz</em>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">
+      Estudiante comprometida con la excelencia contable y financiera, formada en las orillas del Titicaca.
+    </p>
+    <div class="hero-badge">Estudiante de Contabilidad</div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-deco-number">32</div>
+    <div class="info-stack">
+      <div class="info-card">
+        <div class="label">Institución</div>
+        <div class="value">Brisas del Titicaca</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Carrera</div>
+        <div class="value">Contabilidad</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Edad</div>
+        <div class="value">32 años</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section class="about reveal">
+  <div class="about-portrait">
+    <div class="portrait-frame"></div>
+    <div class="portrait-accent"></div>
+    <div class="portrait-tag">Srta. Veliz</div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">Sobre Mí</div>
+    <h2 class="section-title">Una mente precisa,<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;">un futuro brillante</em></h2>
+    <p>
+      Soy Alicia Karla Veliz, una estudiante apasionada por los números y la gestión financiera. A mis 32 años, retomé mis estudios con determinación y enfoque, cursando la carrera de Contabilidad en la institución Brisas del Titicaca, uno de los centros educativos más importantes de la región.
+    </p>
+    <p>
+      Mi madurez me otorga una perspectiva única: combino experiencia de vida con el rigor académico y las ganas de crecer profesionalmente en el ámbito contable y empresarial.
+    </p>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-number">32</div>
+        <div class="stat-desc">Años de experiencia vital</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-desc">Dedicación y compromiso</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">★★★</div>
+        <div class="stat-desc">Rendimiento académico</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">∞</div>
+        <div class="stat-desc">Metas por alcanzar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section class="skills-section reveal">
+  <div class="section-label">Habilidades</div>
+  <h2 class="section-title">Competencias<br>Académicas</h2>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Contabilidad General</div>
+      <div class="skill-desc">Manejo de registros contables, diarios, mayores y estados financieros básicos.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🧾</div>
+      <div class="skill-name">Tributación</div>
+      <div class="skill-desc">Conocimiento en normas tributarias, declaraciones y obligaciones fiscales nacionales.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">💼</div>
+      <div class="skill-name">Costos y Presupuestos</div>
+      <div class="skill-desc">Análisis de costos, elaboración de presupuestos y planificación financiera.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🖥️</div>
+      <div class="skill-name">Ofimática</div>
+      <div class="skill-desc">Excel avanzado, Word y herramientas de gestión empresarial digital.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">Análisis Financiero</div>
+      <div class="skill-desc">Interpretación de estados financieros y ratios para la toma de decisiones.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Ética Profesional</div>
+      <div class="skill-desc">Compromiso con la integridad, responsabilidad y transparencia en cada tarea.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:100%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TITICACA ═══════════════ -->
+<section class="titicaca reveal">
+  <div class="section-label">Orgullo Regional</div>
+  <h2 class="section-title">Formada en las<br>Brisas del Titicaca</h2>
+  <p class="titicaca-quote">
+    "El lago más alto del mundo es el escenario de mis sueños más altos. Brisas del Titicaca no es solo mi institución, es el lugar donde construyo mi futuro."
+  </p>
+  <div class="titicaca-badge">Puno · Perú · Titicaca</div>
+  <div class="wave-lines">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.05)"/>
+      <path d="M0,80 C360,40 720,120 1080,80 C1260,60 1380,90 1440,80 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.04)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section class="contact reveal">
+  <div>
+    <div class="section-label">Contacto</div>
+    <h2 class="section-title">¿Hablamos?</h2>
+    <p style="margin-top:1.5rem; color:#777; font-size:0.95rem; line-height:1.7; font-weight:300;">
+      Si deseas conocer más sobre mi trayectoria académica, colaborar en proyectos o simplemente conectar, escríbeme.
+    </p>
+    <div class="contact-form" style="margin-top:3rem;">
+      <div class="form-group">
+        <label>Tu nombre</label>
+        <input type="text" placeholder="Nombre completo" />
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="correo@ejemplo.com" />
+      </div>
+      <div class="form-group">
+        <label>Mensaje</label>
+        <textarea rows="4" placeholder="Escribe tu mensaje aquí..."></textarea>
+      </div>
+      <button class="btn-send">Enviar mensaje</button>
+    </div>
+  </div>
+
+  <div class="contact-info">
+    <div class="contact-item">
+      <div class="ci-label">Ubicación</div>
+      <div class="ci-value">Brisas del Titicaca, Puno</div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">Institución</div>
+      <div class="ci-value">Brisas del Titicaca</div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">Carrera</div>
+      <div class="ci-value">Contabilidad</div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">Disponibilidad</div>
+      <div class="ci-value">Abierta a oportunidades</div>
+    </div>
+    <!-- Decorative element -->
+    <div style="margin-top:1rem; padding:2rem; background:var(--mist); border-left:3px solid var(--gold);">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; color:var(--lake); font-weight:300; line-height:1;">
+        "La contabilidad<br><em>es el lenguaje<br>de los negocios."</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <p>© 2025 · <span>Alicia Karla Veliz</span> · Estudiante de Contabilidad · Brisas del Titicaca</p>
+  <p style="margin-top:0.4rem; font-size:0.7rem;">Construyendo el futuro financiero desde el corazón de los Andes</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+</script>
+
+</body>
+</html>
